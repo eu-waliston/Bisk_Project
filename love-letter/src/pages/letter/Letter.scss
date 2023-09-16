@@ -69,6 +69,10 @@
     .no {
         background-color: rgb(214, 27, 27);
     }
+
+    .no--disabled {
+       display: none;
+    }
    }
   }
 }

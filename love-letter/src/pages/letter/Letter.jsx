@@ -3,8 +3,22 @@ import "./Letter.scss";
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
+import { useNavigate } from "react-router-dom";
+
+
 
 const Letter = () => {
+    const [click, setClick] = React.useState(true);
+    const navigate = useNavigate();
+
+    function handleYesClick() {
+        navigate("/yes");
+    }
+    function handleNoClick() {
+        alert("boa tentativa engraçadinha, mas hoje não 💖");
+        setClick(!click)
+    }
+
     return (
         <div className="Letter">
             <Swiper
@@ -64,8 +78,8 @@ const Letter = () => {
                         </h1>
 
                         <div className="buttons">
-                        <button className="yes">sim</button>
-                        <button className="no">não</button>
+                            <button className="yes" onClick={() => handleYesClick()}>sim</button>
+                            <button className={click ? "no" : "no--disabled"} onClick={() => handleNoClick()}>não</button>
                         </div>
                     </div>
                 </SwiperSlide>
